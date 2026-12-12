@@ -1,0 +1,21 @@
+{
+  "_readme": "Central config. Keys starting with _ are ignored by build.js.",
+
+  "name": "The Standard",
+  "tagline": "Notes & essays on building for the open web",
+  "author": "",
+
+  "url": "https://www.naijadailyfeed.com/",
+
+  "nav": [
+    { "label": "Front Page", "url": "/" },
+    { "label": "Essays", "url": "/category/essays/" },
+    { "label": "Notes", "url": "/category/notes/" },
+    { "label": "GitHub", "url": "https://github.com/your-username" }
+  ],
+
+  "footer": "© 2026 The Standard",
+
+  "googleAnalyticsId": "",
+  "searchConsoleVerification": ""
+}

@@ -1,0 +1,89 @@
+<div class="post-grid">
+  <div class="post-main">
+    <article class="post">
+      <header class="post-header">
+        <p class="kicker"><a href="{{ post.categoryUrl }}">{{ post.category }}</a></p>
+        <h1 class="post-title">{{ post.title }}</h1>
+        <p class="meta post-byline">
+          <time datetime="{{ post.dateISO }}">{{ post.dateFormatted }}</time>
+          <span class="kicker-sep">·</span><span>{{ post.readTime }} min read</span>
+        </p>
+      </header>
+
+      {{#if post.featuredImage}}
+      <figure class="post-hero">
+        <img src="{{ post.featuredImage }}" alt="{{ post.title }}">
+      </figure>
+      {{/if}}
+
+      <div class="prose">
+{{ post.content }}
+      </div>
+
+      <footer class="post-footer">
+        <p>Filed under <a href="{{ post.categoryUrl }}">{{ post.category }}</a></p>
+        <p><a href="/">← Back to the front page</a></p>
+      </footer>
+    </article>
+
+    {{#if relatedPosts}}
+    <section class="related" aria-label="Related posts">
+      <h2 class="section-label">Related reading</h2>
+      <div class="related-grid">
+        {{#each relatedPosts}}
+        <div class="mini-card">
+          {{#if featuredImage}}
+          <span class="mini-media"><img src="{{ featuredImage }}" alt="" loading="lazy"></span>
+          {{else}}
+          <span class="mini-media mini-media--text" aria-hidden="true">{{ initial }}</span>
+          {{/if}}
+          <span class="mini-copy">
+            <a class="mini-title" href="{{ url }}">{{ title }}</a>
+            <span class="meta">{{ category }} · {{ dateFormatted }}</span>
+          </span>
+        </div>
+        {{/each}}
+      </div>
+    </section>
+    {{/if}}
+  </div>
+
+  <aside class="sidebar" aria-label="Site index">
+    {{#if recentPosts}}
+    <section class="side-block">
+      <h2 class="section-label">Recent posts</h2>
+      <ul class="recent-list">
+        {{#each recentPosts}}
+        <li>
+          <div class="recent-item">
+            {{#if featuredImage}}
+            <span class="recent-thumb"><img src="{{ featuredImage }}" alt=""></span>
+            {{else}}
+            <span class="recent-thumb recent-thumb--text">{{ initial }}</span>
+            {{/if}}
+            <span class="recent-copy">
+              <a class="recent-title" href="{{ url }}">{{ title }}</a>
+              <span class="recent-meta">{{ category }} · {{ dateFormatted }}</span>
+            </span>
+          </div>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+
+    {{#if categories}}
+    <section class="side-block">
+      <h2 class="section-label">Categories</h2>
+      <ul class="category-list">
+        {{#each categories}}
+        <li>
+          <a href="{{ url }}">{{ name }}</a>
+          <span class="cat-count">{{ count }}</span>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+  </aside>
+</div>

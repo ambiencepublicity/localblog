@@ -10,7 +10,7 @@
   "nav": [
     { "label": "Front Page", "url": "/" },
     { "label": "Essays", "url": "/category/essays/" },
-    { "label": "Notes", "url": "/category/notes/" },
+    { "label": "Notes", "url": "/category/notes/" }
   ],
 
   "footer": "© 2026 The Daily News Feed",
